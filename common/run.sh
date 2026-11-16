@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Compile a .hip file into a build/ folder next to it, then run it on one GPU.
+# Compile a .hip file into a build/ folder next to it, then run it on one GPU
+# from the source file's folder.
 #
 # Usage: common/run.sh FILE.hip [DEVICE] [PROGRAM_ARGS...]
 #   DEVICE defaults to 0:
@@ -39,4 +40,8 @@ for arch in "${ARCHES[@]}"; do
 done
 
 "$HIPCC" "${arch_flags[@]}" "$src" -o "$out"
-HIP_VISIBLE_DEVICES=$device "$out" "${@:3}"
+
+# Run from the source file's folder, so programs can open files next to them
+# (like assets/cat.jpg). Relative paths in PROGRAM_ARGS resolve from there too.
+cd "$(dirname "$src")"
+HIP_VISIBLE_DEVICES=$device "./build/$(basename "$src" .hip)" "${@:3}"

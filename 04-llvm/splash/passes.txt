@@ -1,0 +1,1390 @@
+*** IR Dump At Start ***
+; ModuleID = 'build/abs_sum.ssa.ll'
+source_filename = "abs_sum.c"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr noundef %0, i32 noundef %1) #0 {
+  br label %3
+
+3:                                                ; preds = %14, %2
+  %.02 = phi i32 [ 0, %2 ], [ %13, %14 ]
+  %.01 = phi i32 [ 0, %2 ], [ %15, %14 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %16
+
+5:                                                ; preds = %3
+  %6 = sext i32 %.01 to i64
+  %7 = getelementptr inbounds i32, ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %9 = icmp slt i32 %8, 0
+  br i1 %9, label %10, label %12
+
+10:                                               ; preds = %5
+  %11 = sub nsw i32 0, %8
+  br label %12
+
+12:                                               ; preds = %10, %5
+  %.0 = phi i32 [ %11, %10 ], [ %8, %5 ]
+  %13 = add nsw i32 %.02, %.0
+  br label %14
+
+14:                                               ; preds = %12
+  %15 = add nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+16:                                               ; preds = %3
+  ret i32 %.02
+}
+
+attributes #0 = { noinline nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+
+!llvm.module.flags = !{!0, !1, !2, !3}
+!llvm.ident = !{!4}
+
+!0 = !{i32 8, !"PIC Level", i32 2}
+!1 = !{i32 7, !"PIE Level", i32 2}
+!2 = !{i32 7, !"uwtable", i32 2}
+!3 = !{i32 7, !"frame-pointer", i32 2}
+!4 = !{!"AMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)"}
+!5 = distinct !{!5, !6}
+!6 = !{!"llvm.loop.mustprogress"}
+*** IR Dump After MemProfRemoveInfo on [module] omitted because no change ***
+*** IR Dump After Annotation2MetadataPass on [module] omitted because no change ***
+*** IR Dump After ForceFunctionAttrsPass on [module] omitted because no change ***
+*** IR Dump After InferFunctionAttrsPass on [module] omitted because no change ***
+*** IR Dump After CoroEarlyPass on [module] omitted because no change ***
+*** IR Dump After EntryExitInstrumenterPass on abs_sum omitted because no change ***
+*** IR Dump After LowerExpectIntrinsicPass on abs_sum omitted because no change ***
+*** IR Dump After SimplifyCFGPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr noundef %0, i32 noundef %1) #0 {
+  br label %3
+
+3:                                                ; preds = %5, %2
+  %.02 = phi i32 [ 0, %2 ], [ %11, %5 ]
+  %.01 = phi i32 [ 0, %2 ], [ %12, %5 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %13
+
+5:                                                ; preds = %3
+  %6 = sext i32 %.01 to i64
+  %7 = getelementptr inbounds i32, ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %9 = icmp slt i32 %8, 0
+  %10 = sub nsw i32 0, %8
+  %spec.select = select i1 %9, i32 %10, i32 %8
+  %11 = add nsw i32 %.02, %spec.select
+  %12 = add nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+13:                                               ; preds = %3
+  ret i32 %.02
+}
+*** IR Dump After SROAPass on abs_sum omitted because no change ***
+*** IR Dump After EarlyCSEPass on abs_sum omitted because no change ***
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Pass ModuleToFunctionPassAdaptor on [module] ignored ***
+*** IR Dump After OpenMPOptPass on [module] omitted because no change ***
+*** IR Dump After IPSCCPPass on [module] omitted because no change ***
+*** IR Dump After CalledValuePropagationPass on [module] omitted because no change ***
+*** IR Dump After GlobalOptPass on [module] ***
+; ModuleID = 'build/abs_sum.ssa.ll'
+source_filename = "abs_sum.c"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+  br label %3
+
+3:                                                ; preds = %5, %2
+  %.02 = phi i32 [ 0, %2 ], [ %11, %5 ]
+  %.01 = phi i32 [ 0, %2 ], [ %12, %5 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %13
+
+5:                                                ; preds = %3
+  %6 = sext i32 %.01 to i64
+  %7 = getelementptr inbounds i32, ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %9 = icmp slt i32 %8, 0
+  %10 = sub nsw i32 0, %8
+  %spec.select = select i1 %9, i32 %10, i32 %8
+  %11 = add nsw i32 %.02, %spec.select
+  %12 = add nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+13:                                               ; preds = %3
+  ret i32 %.02
+}
+
+attributes #0 = { noinline nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+
+!llvm.module.flags = !{!0, !1, !2, !3}
+!llvm.ident = !{!4}
+
+!0 = !{i32 8, !"PIC Level", i32 2}
+!1 = !{i32 7, !"PIE Level", i32 2}
+!2 = !{i32 7, !"uwtable", i32 2}
+!3 = !{i32 7, !"frame-pointer", i32 2}
+!4 = !{!"AMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)"}
+!5 = distinct !{!5, !6}
+!6 = !{!"llvm.loop.mustprogress"}
+*** IR Dump After PromotePass on abs_sum omitted because no change ***
+*** IR Dump After InstCombinePass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+  br label %3
+
+3:                                                ; preds = %5, %2
+  %.02 = phi i32 [ 0, %2 ], [ %9, %5 ]
+  %.01 = phi i32 [ 0, %2 ], [ %10, %5 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %11
+
+5:                                                ; preds = %3
+  %6 = zext nneg i32 %.01 to i64
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %spec.select = call i32 @llvm.abs.i32(i32 %8, i1 true)
+  %9 = add nuw nsw i32 %.02, %spec.select
+  %10 = add nuw nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+11:                                               ; preds = %3
+  ret i32 %.02
+}
+*** IR Dump After SimplifyCFGPass on abs_sum omitted because no change ***
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Pass ModuleToFunctionPassAdaptor on [module] ignored ***
+*** IR Pass RequireAnalysisPass<GlobalsAA, Module> on [module] ignored ***
+*** IR Pass InvalidateAnalysisPass<AAManager> on abs_sum ignored ***
+*** IR Pass ModuleToFunctionPassAdaptor on [module] ignored ***
+*** IR Pass RequireAnalysisPass<ProfileSummaryAnalysis, Module> on [module] ignored ***
+*** IR Dump After InlinerPass on (abs_sum) omitted because no change ***
+*** IR Dump After InlinerPass on (abs_sum) omitted because no change ***
+*** IR Dump After PostOrderFunctionAttrsPass on (abs_sum) ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  br label %3
+
+3:                                                ; preds = %5, %2
+  %.02 = phi i32 [ 0, %2 ], [ %9, %5 ]
+  %.01 = phi i32 [ 0, %2 ], [ %10, %5 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %11
+
+5:                                                ; preds = %3
+  %6 = zext nneg i32 %.01 to i64
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %spec.select = call i32 @llvm.abs.i32(i32 %8, i1 true)
+  %9 = add nuw nsw i32 %.02, %spec.select
+  %10 = add nuw nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+11:                                               ; preds = %3
+  ret i32 %.02
+}
+*** IR Dump After OpenMPOptCGSCCPass on (abs_sum) omitted because no change ***
+*** IR Dump After SROAPass on abs_sum omitted because no change ***
+*** IR Dump After EarlyCSEPass on abs_sum omitted because no change ***
+*** IR Dump After SpeculativeExecutionPass on abs_sum omitted because no change ***
+*** IR Dump After JumpThreadingPass on abs_sum omitted because no change ***
+*** IR Dump After CorrelatedValuePropagationPass on abs_sum omitted because no change ***
+*** IR Dump After JumpTableToSwitchPass on abs_sum omitted because no change ***
+*** IR Dump After SimplifyCFGPass on abs_sum omitted because no change ***
+*** IR Dump After InstCombinePass on abs_sum omitted because no change ***
+*** IR Dump After AggressiveInstCombinePass on abs_sum omitted because no change ***
+*** IR Dump After LibCallsShrinkWrapPass on abs_sum omitted because no change ***
+*** IR Dump After TailCallElimPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  br label %3
+
+3:                                                ; preds = %5, %2
+  %.02 = phi i32 [ 0, %2 ], [ %9, %5 ]
+  %.01 = phi i32 [ 0, %2 ], [ %10, %5 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %11
+
+5:                                                ; preds = %3
+  %6 = zext nneg i32 %.01 to i64
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %8, i1 true)
+  %9 = add nuw nsw i32 %.02, %spec.select
+  %10 = add nuw nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+11:                                               ; preds = %3
+  ret i32 %.02
+}
+*** IR Dump After SimplifyCFGPass on abs_sum omitted because no change ***
+*** IR Dump After ReassociatePass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  br label %3
+
+3:                                                ; preds = %5, %2
+  %.02 = phi i32 [ 0, %2 ], [ %9, %5 ]
+  %.01 = phi i32 [ 0, %2 ], [ %10, %5 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %11
+
+5:                                                ; preds = %3
+  %6 = zext nneg i32 %.01 to i64
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %8, i1 true)
+  %9 = add nuw nsw i32 %spec.select, %.02
+  %10 = add nuw nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+11:                                               ; preds = %3
+  ret i32 %.02
+}
+*** IR Dump After ConstraintEliminationPass on abs_sum omitted because no change ***
+*** IR Dump After LoopSimplifyPass on abs_sum omitted because no change ***
+*** IR Dump After LCSSAPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  br label %3
+
+3:                                                ; preds = %5, %2
+  %.02 = phi i32 [ 0, %2 ], [ %9, %5 ]
+  %.01 = phi i32 [ 0, %2 ], [ %10, %5 ]
+  %4 = icmp slt i32 %.01, %1
+  br i1 %4, label %5, label %11
+
+5:                                                ; preds = %3
+  %6 = zext nneg i32 %.01 to i64
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %6
+  %8 = load i32, ptr %7, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %8, i1 true)
+  %9 = add nuw nsw i32 %spec.select, %.02
+  %10 = add nuw nsw i32 %.01, 1
+  br label %3, !llvm.loop !5
+
+11:                                               ; preds = %3
+  %.02.lcssa = phi i32 [ %.02, %3 ]
+  ret i32 %.02.lcssa
+}
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Dump After LoopInstSimplifyPass on loop %<unnamed loop> in function abs_sum omitted because no change ***
+*** IR Dump After LoopSimplifyCFGPass on loop %<unnamed loop> in function abs_sum omitted because no change ***
+*** IR Dump After LICMPass on loop %<unnamed loop> in function abs_sum omitted because no change ***
+*** IR Dump After LoopRotatePass on loop %<unnamed loop> in function abs_sum ***
+
+; Preheader:
+.lr.ph:                                           ; preds = %2
+  br label %4
+
+; Loop:
+4:                                                ; preds = %.lr.ph, %4
+  %.012 = phi i32 [ 0, %.lr.ph ], [ %9, %4 ]
+  %.021 = phi i32 [ 0, %.lr.ph ], [ %8, %4 ]
+  %5 = zext nneg i32 %.012 to i64
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %5
+  %7 = load i32, ptr %6, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %7, i1 true)
+  %8 = add nuw nsw i32 %spec.select, %.021
+  %9 = add nuw nsw i32 %.012, 1
+  %10 = icmp slt i32 %9, %1
+  br i1 %10, label %4, label %._crit_edge, !llvm.loop !5
+
+; Exit blocks
+._crit_edge:                                      ; preds = %4
+  %split = phi i32 [ %8, %4 ]
+  br label %11
+*** IR Dump After LICMPass on loop %<unnamed loop> in function abs_sum omitted because no change ***
+*** IR Dump After SimpleLoopUnswitchPass on loop %<unnamed loop> in function abs_sum omitted because no change ***
+*** IR Pass PassManager<Loop, AnalysisManager<Loop, LoopStandardAnalysisResults&>, LoopStandardAnalysisResults&, LPMUpdater&> on loop %<unnamed loop> in function abs_sum ignored ***
+*** IR Pass FunctionToLoopPassAdaptor on abs_sum ignored ***
+*** IR Dump After SimplifyCFGPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp slt i32 0, %1
+  br i1 %3, label %.lr.ph, label %._crit_edge
+
+.lr.ph:                                           ; preds = %2, %.lr.ph
+  %.012 = phi i32 [ %8, %.lr.ph ], [ 0, %2 ]
+  %.021 = phi i32 [ %7, %.lr.ph ], [ 0, %2 ]
+  %4 = zext nneg i32 %.012 to i64
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
+  %6 = load i32, ptr %5, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %6, i1 true)
+  %7 = add nuw nsw i32 %spec.select, %.021
+  %8 = add nuw nsw i32 %.012, 1
+  %9 = icmp slt i32 %8, %1
+  br i1 %9, label %.lr.ph, label %._crit_edge, !llvm.loop !5
+
+._crit_edge:                                      ; preds = %.lr.ph, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %7, %.lr.ph ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After InstCombinePass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph, label %._crit_edge
+
+.lr.ph:                                           ; preds = %2, %.lr.ph
+  %.012 = phi i32 [ %8, %.lr.ph ], [ 0, %2 ]
+  %.021 = phi i32 [ %7, %.lr.ph ], [ 0, %2 ]
+  %4 = zext nneg i32 %.012 to i64
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
+  %6 = load i32, ptr %5, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %6, i1 true)
+  %7 = add nuw nsw i32 %spec.select, %.021
+  %8 = add nuw nsw i32 %.012, 1
+  %9 = icmp slt i32 %8, %1
+  br i1 %9, label %.lr.ph, label %._crit_edge, !llvm.loop !5
+
+._crit_edge:                                      ; preds = %.lr.ph, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %7, %.lr.ph ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After LoopSimplifyPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %.012 = phi i32 [ %8, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %.021 = phi i32 [ %7, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %4 = zext nneg i32 %.012 to i64
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
+  %6 = load i32, ptr %5, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %6, i1 true)
+  %7 = add nuw nsw i32 %spec.select, %.021
+  %8 = add nuw nsw i32 %.012, 1
+  %9 = icmp slt i32 %8, %1
+  br i1 %9, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %7, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After LCSSAPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %.012 = phi i32 [ %8, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %.021 = phi i32 [ %7, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %4 = zext nneg i32 %.012 to i64
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
+  %6 = load i32, ptr %5, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %6, i1 true)
+  %7 = add nuw nsw i32 %spec.select, %.021
+  %8 = add nuw nsw i32 %.012, 1
+  %9 = icmp slt i32 %8, %1
+  br i1 %9, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.lcssa = phi i32 [ %7, %.lr.ph ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Dump After LoopIdiomRecognizePass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Dump After IndVarSimplifyPass on loop %.lr.ph in function abs_sum ***
+
+; Preheader:
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext i32 %1 to i64
+  br label %.lr.ph
+
+; Loop:
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ %6, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond = icmp ne i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !5
+
+; Exit blocks
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.lcssa = phi i32 [ %6, %.lr.ph ]
+  br label %._crit_edge
+*** IR Pass ExtraLoopPassManager<ShouldRunExtraSimpleLoopUnswitch> on loop %.lr.ph in function abs_sum ignored ***
+*** IR Dump After LoopDeletionPass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Dump After LoopFullUnrollPass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Pass PassManager<Loop, AnalysisManager<Loop, LoopStandardAnalysisResults&>, LoopStandardAnalysisResults&, LPMUpdater&> on loop %.lr.ph in function abs_sum ignored ***
+*** IR Pass FunctionToLoopPassAdaptor on abs_sum ignored ***
+*** IR Dump After SROAPass on abs_sum omitted because no change ***
+*** IR Dump After VectorCombinePass on abs_sum omitted because no change ***
+*** IR Dump After MergedLoadStoreMotionPass on abs_sum omitted because no change ***
+*** IR Dump After GVNPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ %6, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond = icmp ne i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After SCCPPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ %6, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond = icmp ne i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After BDCEPass on abs_sum omitted because no change ***
+*** IR Dump After InstCombinePass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After DFAJumpThreadingPass on abs_sum omitted because no change ***
+*** IR Dump After JumpThreadingPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !5
+
+._crit_edge:                                      ; preds = %.lr.ph, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %.lr.ph ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After CorrelatedValuePropagationPass on abs_sum omitted because no change ***
+*** IR Dump After ADCEPass on abs_sum omitted because no change ***
+*** IR Dump After MemCpyOptPass on abs_sum omitted because no change ***
+*** IR Dump After DSEPass on abs_sum omitted because no change ***
+*** IR Dump After MoveAutoInitPass on abs_sum omitted because no change ***
+*** IR Dump After LoopSimplifyPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After LCSSAPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.lcssa = phi i32 [ %6, %.lr.ph ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Dump After LICMPass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Pass FunctionToLoopPassAdaptor on abs_sum ignored ***
+*** IR Dump After CoroElidePass on abs_sum omitted because no change ***
+*** IR Dump After SimplifyCFGPass on abs_sum ***
+; Function Attrs: noinline nounwind uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !5
+
+._crit_edge:                                      ; preds = %.lr.ph, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %.lr.ph ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After InstCombinePass on abs_sum omitted because no change ***
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Pass CGSCCToFunctionPassAdaptor on (abs_sum) ignored ***
+*** IR Dump After PostOrderFunctionAttrsPass on (abs_sum) ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !5
+
+._crit_edge:                                      ; preds = %.lr.ph, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %.lr.ph ]
+  ret i32 %.02.lcssa
+}
+*** IR Pass RequireAnalysisPass<ShouldNotRunFunctionPassesAnalysis, Function> on abs_sum ignored ***
+*** IR Pass CGSCCToFunctionPassAdaptor on (abs_sum) ignored ***
+*** IR Dump After CoroSplitPass on (abs_sum) omitted because no change ***
+*** IR Dump After CoroAnnotationElidePass on (abs_sum) omitted because no change ***
+*** IR Pass PassManager<LazyCallGraph::SCC, AnalysisManager<LazyCallGraph::SCC, LazyCallGraph&>, LazyCallGraph&, CGSCCUpdateResult&> on (abs_sum) ignored ***
+*** IR Pass DevirtSCCRepeatedPass on (abs_sum) ignored ***
+*** IR Pass ModuleToPostOrderCGSCCPassAdaptor on [module] ignored ***
+*** IR Pass InvalidateAnalysisPass<ShouldNotRunFunctionPassesAnalysis> on abs_sum ignored ***
+*** IR Pass ModuleToFunctionPassAdaptor on [module] ignored ***
+*** IR Pass ModuleInlinerWrapperPass on [module] ignored ***
+*** IR Dump After DeadArgumentEliminationPass on [module] omitted because no change ***
+*** IR Dump After CoroCleanupPass on [module] omitted because no change ***
+*** IR Dump After GlobalOptPass on [module] omitted because no change ***
+*** IR Dump After GlobalDCEPass on [module] omitted because no change ***
+*** IR Dump After EliminateAvailableExternallyPass on [module] omitted because no change ***
+*** IR Dump After ReversePostOrderFunctionAttrsPass on [module] omitted because no change ***
+*** IR Dump After RecomputeGlobalsAAPass on [module] omitted because no change ***
+*** IR Dump After DropUnnecessaryAssumesPass on abs_sum omitted because no change ***
+*** IR Dump After Float2IntPass on abs_sum omitted because no change ***
+*** IR Dump After LowerConstantIntrinsicsPass on abs_sum omitted because no change ***
+*** IR Dump After LoopSimplifyPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %6, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After LCSSAPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ 0, %.lr.ph.preheader ], [ %6, %.lr.ph ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %5 = load i32, ptr %4, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %5, i1 true)
+  %6 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !5
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.lcssa = phi i32 [ %6, %.lr.ph ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Dump After LoopRotatePass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Dump After LoopDeletionPass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Dump After LoopInterchangePass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Pass PassManager<Loop, AnalysisManager<Loop, LoopStandardAnalysisResults&>, LoopStandardAnalysisResults&, LPMUpdater&> on loop %.lr.ph in function abs_sum ignored ***
+*** IR Pass FunctionToLoopPassAdaptor on abs_sum ignored ***
+*** IR Dump After LoopDistributePass on abs_sum omitted because no change ***
+*** IR Dump After InjectTLIMappings on abs_sum omitted because no change ***
+*** IR Dump After LoopVectorizePass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i64 %wide.trip.count, 8
+  br i1 %min.iters.check, label %scalar.ph, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %4 = and i64 %wide.trip.count, 7
+  %n.vec = sub i64 %wide.trip.count, %4
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %10, %vector.body ]
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %6 = getelementptr inbounds nuw i32, ptr %5, i64 4
+  %wide.load = load <4 x i32>, ptr %5, align 4
+  %wide.load5 = load <4 x i32>, ptr %6, align 4
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %8 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %9 = add <4 x i32> %7, %vec.phi
+  %10 = add <4 x i32> %8, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %11 = icmp eq i64 %index.next, %n.vec
+  br i1 %11, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %10, %9
+  %12 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %wide.trip.count, %n.vec
+  br i1 %cmp.n, label %._crit_edge.loopexit, label %scalar.ph
+
+scalar.ph:                                        ; preds = %.lr.ph.preheader, %middle.block
+  %bc.resume.val = phi i64 [ %n.vec, %middle.block ], [ 0, %.lr.ph.preheader ]
+  %bc.merge.rdx = phi i32 [ %12, %middle.block ], [ 0, %.lr.ph.preheader ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %scalar.ph, %.lr.ph
+  %indvars.iv = phi i64 [ %bc.resume.val, %scalar.ph ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ %bc.merge.rdx, %scalar.ph ], [ %15, %.lr.ph ]
+  %13 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %14 = load i32, ptr %13, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %14, i1 true)
+  %15 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit:                             ; preds = %middle.block, %.lr.ph
+  %.lcssa = phi i32 [ %15, %.lr.ph ], [ %12, %middle.block ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After DropUnnecessaryAssumesPass on abs_sum omitted because no change ***
+*** IR Dump After InferAlignmentPass on abs_sum omitted because no change ***
+*** IR Dump After LoopLoadEliminationPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i64 %wide.trip.count, 8
+  br i1 %min.iters.check, label %scalar.ph, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %4 = and i64 %wide.trip.count, 7
+  %n.vec = sub i64 %wide.trip.count, %4
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %10, %vector.body ]
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %6 = getelementptr inbounds nuw i32, ptr %5, i64 4
+  %wide.load = load <4 x i32>, ptr %5, align 4
+  %wide.load5 = load <4 x i32>, ptr %6, align 4
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %8 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %9 = add <4 x i32> %7, %vec.phi
+  %10 = add <4 x i32> %8, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %11 = icmp eq i64 %index.next, %n.vec
+  br i1 %11, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %10, %9
+  %12 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %wide.trip.count, %n.vec
+  br i1 %cmp.n, label %._crit_edge.loopexit, label %scalar.ph
+
+scalar.ph:                                        ; preds = %.lr.ph.preheader, %middle.block
+  %bc.resume.val = phi i64 [ %n.vec, %middle.block ], [ 0, %.lr.ph.preheader ]
+  %bc.merge.rdx = phi i32 [ %12, %middle.block ], [ 0, %.lr.ph.preheader ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %scalar.ph, %.lr.ph
+  %indvars.iv = phi i64 [ %bc.resume.val, %scalar.ph ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ %bc.merge.rdx, %scalar.ph ], [ %15, %.lr.ph ]
+  %13 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %14 = load i32, ptr %13, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %14, i1 true)
+  %15 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit.loopexit:                    ; preds = %.lr.ph
+  br label %._crit_edge.loopexit
+
+._crit_edge.loopexit:                             ; preds = %._crit_edge.loopexit.loopexit, %middle.block
+  %.lcssa = phi i32 [ %12, %middle.block ], [ %15, %._crit_edge.loopexit.loopexit ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After InstCombinePass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %scalar.ph, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %9, %8
+  %11 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge.loopexit, label %scalar.ph
+
+scalar.ph:                                        ; preds = %.lr.ph.preheader, %middle.block
+  %bc.resume.val = phi i64 [ %n.vec, %middle.block ], [ 0, %.lr.ph.preheader ]
+  %bc.merge.rdx = phi i32 [ %11, %middle.block ], [ 0, %.lr.ph.preheader ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %scalar.ph, %.lr.ph
+  %indvars.iv = phi i64 [ %bc.resume.val, %scalar.ph ], [ %indvars.iv.next, %.lr.ph ]
+  %.021 = phi i32 [ %bc.merge.rdx, %scalar.ph ], [ %14, %.lr.ph ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit.loopexit:                    ; preds = %.lr.ph
+  br label %._crit_edge.loopexit
+
+._crit_edge.loopexit:                             ; preds = %._crit_edge.loopexit.loopexit, %middle.block
+  %.lcssa = phi i32 [ %11, %middle.block ], [ %14, %._crit_edge.loopexit.loopexit ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After SimplifyCFGPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %.lr.ph, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %9, %8
+  %11 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph
+
+.lr.ph:                                           ; preds = %middle.block, %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %n.vec, %middle.block ], [ 0, %.lr.ph.preheader ]
+  %.021 = phi i32 [ %14, %.lr.ph ], [ %11, %middle.block ], [ 0, %.lr.ph.preheader ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !9
+
+._crit_edge:                                      ; preds = %middle.block, %.lr.ph, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %11, %middle.block ], [ %14, %.lr.ph ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After SLPVectorizerPass on abs_sum omitted because no change ***
+*** IR Dump After VectorCombinePass on abs_sum omitted because no change ***
+*** IR Dump After InstCombinePass on abs_sum omitted because no change ***
+*** IR Dump After LoopUnrollPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %.lr.ph.preheader6, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %.lcssa8 = phi <4 x i32> [ %8, %vector.body ]
+  %.lcssa7 = phi <4 x i32> [ %9, %vector.body ]
+  %bin.rdx = add <4 x i32> %.lcssa7, %.lcssa8
+  %11 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader6
+
+.lr.ph.preheader6:                                ; preds = %.lr.ph.preheader, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
+  %.021.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %11, %middle.block ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader6, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader6 ]
+  %.021 = phi i32 [ %14, %.lr.ph ], [ %.021.ph, %.lr.ph.preheader6 ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.lcssa = phi i32 [ %14, %.lr.ph ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %middle.block, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %11, %middle.block ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After WarnMissedTransformationsPass on abs_sum omitted because no change ***
+*** IR Dump After SROAPass on abs_sum omitted because no change ***
+*** IR Dump After InferAlignmentPass on abs_sum omitted because no change ***
+*** IR Dump After InstCombinePass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %.lr.ph.preheader6, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %9, %8
+  %11 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader6
+
+.lr.ph.preheader6:                                ; preds = %.lr.ph.preheader, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
+  %.021.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %11, %middle.block ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader6, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader6 ]
+  %.021 = phi i32 [ %14, %.lr.ph ], [ %.021.ph, %.lr.ph.preheader6 ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %middle.block, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %11, %middle.block ], [ %14, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After LoopSimplifyPass on abs_sum omitted because no change ***
+*** IR Dump After LCSSAPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %.lr.ph.preheader6, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %.lcssa10 = phi <4 x i32> [ %8, %vector.body ]
+  %.lcssa9 = phi <4 x i32> [ %9, %vector.body ]
+  %bin.rdx = add <4 x i32> %.lcssa9, %.lcssa10
+  %11 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader6
+
+.lr.ph.preheader6:                                ; preds = %.lr.ph.preheader, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
+  %.021.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %11, %middle.block ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader6, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader6 ]
+  %.021 = phi i32 [ %14, %.lr.ph ], [ %.021.ph, %.lr.ph.preheader6 ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.lcssa = phi i32 [ %14, %.lr.ph ]
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %middle.block, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %11, %middle.block ], [ %.lcssa, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Dump After LICMPass on loop %vector.body in function abs_sum omitted because no change ***
+*** IR Dump After LICMPass on loop %.lr.ph in function abs_sum omitted because no change ***
+*** IR Pass FunctionToLoopPassAdaptor on abs_sum ignored ***
+*** IR Dump After AlignmentFromAssumptionsPass on abs_sum omitted because no change ***
+*** IR Dump After LoopSinkPass on abs_sum omitted because no change ***
+*** IR Dump After InstSimplifyPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %.lr.ph.preheader6, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %9, %8
+  %11 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader6
+
+.lr.ph.preheader6:                                ; preds = %.lr.ph.preheader, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
+  %.021.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %11, %middle.block ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader6, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader6 ]
+  %.021 = phi i32 [ %14, %.lr.ph ], [ %.021.ph, %.lr.ph.preheader6 ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %middle.block, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %11, %middle.block ], [ %14, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After DivRemPairsPass on abs_sum omitted because no change ***
+*** IR Dump After MergeICmpsPass on abs_sum omitted because no change ***
+*** IR Dump After ExpandMemCmpPass on abs_sum omitted because no change ***
+*** IR Dump After TailCallElimPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %.lr.ph.preheader6, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = tail call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = tail call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %9, %8
+  %11 = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader6
+
+.lr.ph.preheader6:                                ; preds = %.lr.ph.preheader, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
+  %.021.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %11, %middle.block ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader6, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader6 ]
+  %.021 = phi i32 [ %14, %.lr.ph ], [ %.021.ph, %.lr.ph.preheader6 ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !9
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %middle.block, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %11, %middle.block ], [ %14, %._crit_edge.loopexit ]
+  ret i32 %.02.lcssa
+}
+*** IR Dump After SimplifyCFGPass on abs_sum ***
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: read) uwtable
+define dso_local range(i32 0, -2147483648) i32 @abs_sum(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %2
+  %wide.trip.count = zext nneg i32 %1 to i64
+  %min.iters.check = icmp ult i32 %1, 8
+  br i1 %min.iters.check, label %.lr.ph.preheader6, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader
+  %n.vec = and i64 %wide.trip.count, 2147483640
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ]
+  %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %8, %vector.body ]
+  %vec.phi4 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %9, %vector.body ]
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %wide.load = load <4 x i32>, ptr %4, align 4
+  %wide.load5 = load <4 x i32>, ptr %5, align 4
+  %6 = tail call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load, i1 true)
+  %7 = tail call <4 x i32> @llvm.abs.v4i32(<4 x i32> %wide.load5, i1 true)
+  %8 = add <4 x i32> %6, %vec.phi
+  %9 = add <4 x i32> %7, %vec.phi4
+  %index.next = add nuw i64 %index, 8
+  %10 = icmp eq i64 %index.next, %n.vec
+  br i1 %10, label %middle.block, label %vector.body, !llvm.loop !5
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = add <4 x i32> %9, %8
+  %11 = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader6
+
+.lr.ph.preheader6:                                ; preds = %.lr.ph.preheader, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
+  %.021.ph = phi i32 [ 0, %.lr.ph.preheader ], [ %11, %middle.block ]
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader6, %.lr.ph
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader6 ]
+  %.021 = phi i32 [ %14, %.lr.ph ], [ %.021.ph, %.lr.ph.preheader6 ]
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
+  %13 = load i32, ptr %12, align 4
+  %spec.select = tail call i32 @llvm.abs.i32(i32 %13, i1 true)
+  %14 = add nuw nsw i32 %spec.select, %.021
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !9
+
+._crit_edge:                                      ; preds = %.lr.ph, %middle.block, %2
+  %.02.lcssa = phi i32 [ 0, %2 ], [ %11, %middle.block ], [ %14, %.lr.ph ]
+  ret i32 %.02.lcssa
+}
+*** IR Pass PassManager<Function> on abs_sum ignored ***
+*** IR Pass ModuleToFunctionPassAdaptor on [module] ignored ***
+*** IR Dump After AllocTokenPass on [module] omitted because no change ***
+*** IR Dump After GlobalDCEPass on [module] omitted because no change ***
+*** IR Dump After ConstantMergePass on [module] omitted because no change ***
+*** IR Dump After CGProfilePass on [module] omitted because no change ***
+*** IR Dump After RelLookupTableConverterPass on [module] omitted because no change ***
+*** IR Dump After LowerCommentStringPass on [module] omitted because no change ***
+*** IR Dump After AnnotationRemarksPass on abs_sum omitted because no change ***
+*** IR Pass ModuleToFunctionPassAdaptor on [module] ignored ***
+*** IR Pass VerifierPass on [module] ignored ***
+*** IR Pass PrintModulePass on [module] ignored ***

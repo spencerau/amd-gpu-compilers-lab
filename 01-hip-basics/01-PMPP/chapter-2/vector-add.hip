@@ -4,7 +4,7 @@
 // #include <cstdlib>
 // #include <cstdio>
 // #include <hip/hip_runtime.h>
-#include "../../common/hip_check.hpp"
+#include "../../../common/hip_check.hpp"
 
 
 // kernel function
@@ -49,7 +49,6 @@ void vecAdd(float* A_h, float* B_h, float* C_h, int n) {
     HIP_CHECK(hipFree(A_d));
     HIP_CHECK(hipFree(B_d));
     HIP_CHECK(hipFree(C_d));
-
 }
 
 int main() {

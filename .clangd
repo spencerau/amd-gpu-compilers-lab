@@ -1,3 +1,10 @@
+# Repo root on the include path, so any file can #include "common/...".
+# clangd does not expand variables or resolve relative paths here, hence the
+# absolute path: change it if the repo moves. Keep in step with common/run.sh.
+CompileFlags:
+  Add: [-I/home/spencer/projects/amd-gpu-compilers-lab]
+---
+# Headers carry HIP code (kernels), so parse them as HIP, not C++.
 If:
   PathMatch: .*\.hpp
 CompileFlags:

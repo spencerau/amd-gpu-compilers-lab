@@ -7,6 +7,8 @@
 #     0 = Radeon AI PRO R9700 (gfx1201)
 #     1 = Radeon RX 7900 XTX  (gfx1100)
 #     2 = Radeon RX 6900 XT   (gfx1030)
+#
+# The repo root is on the include path: write #include "common/bench.hpp".
 set -euo pipefail
 
 # Full path on purpose: the hipcc in .venv can't find the ROCm device library.
@@ -39,7 +41,11 @@ for arch in "${ARCHES[@]}"; do
     arch_flags+=("--offload-arch=$arch")
 done
 
-"$HIPCC" "${arch_flags[@]}" "$src" -o "$out"
+# Repo root on the include path, so any file can #include "common/...".
+# Keep in step with the -I in .clangd, which tells the editor the same.
+repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+
+"$HIPCC" "${arch_flags[@]}" -I"$repo_root" "$src" -o "$out"
 
 # Run from the source file's folder, so programs can open files next to them
 # (like assets/cat.jpg). Relative paths in PROGRAM_ARGS resolve from there too.

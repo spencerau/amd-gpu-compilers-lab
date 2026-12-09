@@ -4,7 +4,7 @@
 // #include <cstdlib>
 // #include <cstdio>
 // #include <hip/hip_runtime.h>
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 
 
 // kernel function

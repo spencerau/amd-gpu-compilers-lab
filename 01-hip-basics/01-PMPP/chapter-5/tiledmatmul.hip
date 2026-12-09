@@ -1,6 +1,6 @@
 #include <__clang_hip_runtime_wrapper.h>
 #include <iostream>
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 
 
 #define TILE_WIDTH 32

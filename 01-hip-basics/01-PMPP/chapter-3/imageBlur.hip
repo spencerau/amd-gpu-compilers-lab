@@ -2,12 +2,12 @@
 
 #include <__clang_hip_runtime_wrapper.h>
 #include <iostream>
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 
 #define STB_IMAGE_IMPLEMENTATION
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "../../../common/third_party/stb_image.h"
-#include "../../../common/third_party/stb_image_write.h"
+#include "common/third_party/stb_image.h"
+#include "common/third_party/stb_image_write.h"
 
 
 #define CHANNELS 1

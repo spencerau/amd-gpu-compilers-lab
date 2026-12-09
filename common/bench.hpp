@@ -3,26 +3,30 @@
 #include <algorithm>
 #include <cstdio>
 #include <vector>
+#include "hip_check.hpp"
 
 // Run fn() `warmup` times untimed, then return the median of `iters` timed runs, in ms.
+// Exits if a launch in fn() failed: a kernel that never ran would time as near zero.
 template <typename F>
 float bench_ms(F fn, int warmup = 5, int iters = 50) {
     for (int i = 0; i < warmup; i++) fn();
-    hipDeviceSynchronize();
+    HIP_CHECK(hipGetLastError());
+    HIP_CHECK(hipDeviceSynchronize());
 
     hipEvent_t start, stop;
-    hipEventCreate(&start);
-    hipEventCreate(&stop);
+    HIP_CHECK(hipEventCreate(&start));
+    HIP_CHECK(hipEventCreate(&stop));
     std::vector<float> times(iters);
     for (int i = 0; i < iters; i++) {
-        hipEventRecord(start);
+        HIP_CHECK(hipEventRecord(start));
         fn();
-        hipEventRecord(stop);
-        hipEventSynchronize(stop);
-        hipEventElapsedTime(&times[i], start, stop);
+        HIP_CHECK(hipEventRecord(stop));
+        HIP_CHECK(hipEventSynchronize(stop));
+        HIP_CHECK(hipEventElapsedTime(&times[i], start, stop));
     }
-    hipEventDestroy(start);
-    hipEventDestroy(stop);
+    HIP_CHECK(hipGetLastError());
+    HIP_CHECK(hipEventDestroy(start));
+    HIP_CHECK(hipEventDestroy(stop));
     std::nth_element(times.begin(), times.begin() + iters / 2, times.end());
     return times[iters / 2];
 }

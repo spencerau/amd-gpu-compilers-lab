@@ -1,7 +1,7 @@
 // Matrix Multiplication Kernel Code ported to HIP 
 
 #include <iostream>
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 
 
 __global__

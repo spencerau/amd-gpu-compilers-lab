@@ -1,4 +1,4 @@
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 #include <iostream>
 
 int main() {

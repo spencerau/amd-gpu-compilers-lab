@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <cmath>
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 
 
 enum class MulMode { Row, Col };

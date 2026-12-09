@@ -2,7 +2,7 @@
 // Vector Addition Kernel with vector loads/stores and handles boundary conditions
 
 #include <iostream>
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 
 
 __global__
@@ -18,13 +18,13 @@ void vecadd_kernel(float* x, float* y, float* z, int N) {
     // need to check 3 groups/possibilities
 
     // if (group 1 condition) {
-    // // float4 load, add, store (your existing lines 29–37)
+    //      float4 load, add, store
     // }
     // else if (group 3 condition) {
-    //     // nothing to do
+    //      nothing to do
     // }
     // else {
-    //     // group 2: scalar loop over the 4 indices, skipping any >= N
+    //      group 2: scalar loop over the 4 indices, skipping any >= N
     // }
 
     // base is the index of the first float this thread handles

@@ -1,5 +1,5 @@
 #include <iostream>
-#include "../../../common/hip_check.hpp"
+#include "common/hip_check.hpp"
 
 
 #define TILE_WIDTH 32

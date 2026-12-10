@@ -1,12 +1,11 @@
-#include <iostream>
-// #include <cstdlib>
-// #include <cstdio>
-// #include <hip/hip_runtime.h>
-#include "common/hip_check.hpp"
+#pragma once
+
+#include <hip/hip_runtime.h>
+#include "common/util.hpp"
 
 
 // each thread performs one pair-wise addition
-__global__ 
+static __global__ 
 void naiveVecAddKernel(float* A, float* B, float* C, int n) {
     // unique identifier for the specific thread & block combo
     int i = threadIdx.x + blockDim.x * blockIdx.x;
@@ -14,9 +13,13 @@ void naiveVecAddKernel(float* A, float* B, float* C, int n) {
         C[i] = A[i] + B[i];
     }
 }
+inline void launchNaiveVecAdd(float* A, float* B, float* C, int n) {
+    dim3 blockSize(256);
+    dim3 gridSize = ceilDiv(n, blockSize.x);
+    naiveVecAddKernel<<<gridSize, blockSize>>>(A, B, C, n);
+}
 
-
-__global__
+static __global__
 void LoadStoreVecAddKernel(float* x, float* y, float* z, int N) {
 
     // ptr to x and y arrays are cast as float4 datatype before being dereferenced
@@ -67,4 +70,10 @@ void LoadStoreVecAddKernel(float* x, float* y, float* z, int N) {
             }
         }
     }
+}
+inline void launchFloat4VecAdd(float* x, float* y, float* z, int N) {
+    dim3 blockSize(256);
+    int threads = ceilDiv(N, 4);
+    dim3 gridSize = ceilDiv(threads, blockSize.x);
+    LoadStoreVecAddKernel<<<gridSize, blockSize>>>(x, y, z, N);
 }

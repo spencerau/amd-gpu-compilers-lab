@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <vector>
 #include "hip_check.hpp"
+#include "device_info.hpp"
 
 // Run fn() `warmup` times untimed, then return the median of `iters` timed runs, in ms.
 // Exits if a launch in fn() failed: a kernel that never ran would time as near zero.
@@ -31,9 +32,12 @@ float bench_ms(F fn, int warmup = 5, int iters = 50) {
     return times[iters / 2];
 }
 
-// Print time plus GB/s, and TFLOP/s if flops is given.
+// Print time, GB/s and its % of the device's peak bandwidth, and TFLOP/s if
+// flops is given.
 inline void report(const char* name, float ms, double bytes, double flops = 0) {
-    printf("%-24s %8.3f ms  %8.1f GB/s", name, ms, bytes / (ms * 1e6));
+    static const double peak = peakBandwidthGBs();  // looked up once, on first call
+    double gbs = bytes / (ms * 1e6);
+    printf("%-24s %8.3f ms  %8.1f GB/s (%3.0f%% of peak)", name, ms, gbs, 100.0 * gbs / peak);
     if (flops > 0) printf("  %8.2f TFLOP/s", flops / (ms * 1e9));
     printf("\n");
 }
